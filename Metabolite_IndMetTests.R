@@ -27,7 +27,7 @@ library("emmeans")
 
 
 ## read in metabolite data and sample info (sample info has data on parental cage ID per sample)
-setwd("~/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Data Files for Submission")
+setwd("./Data Files for Submission")
 metdata <- read.csv(file="Metabolite_RawData.csv")
 metdata_parentalcageinfo <- read.csv(file="SampleInfo_Fall2024.csv")
 
@@ -313,7 +313,7 @@ final_met_data <- merge(results_log2fc,results_padj_adj_final,by="metabolite")
 View(final_met_data)
 
 ####. save for use in met log2FC plots script
-setwd("~/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Output Files")
+setwd("./Output Files")
 write.csv(file = "met_pairwise_contrasts_stats.csv", final_met_data, row.names = F)
 
 ## now replace values with either 0 (for more than 0.05) or 1 (for less than 0.05)
@@ -348,7 +348,7 @@ final_met_data_padj$Outcome <- final_met_data_padj$Outcome %>%
   gsub("_MS","",.)
 
 ### read in abbreviations for met variables 
-setwd("/Users/samsturiale/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Input Files")
+setwd("./Input Files")
 met_abbr <- read.csv(file="met_abbreviations.csv")
 length(met_abbr$fullname)
 met_abbr <- met_abbr %>%
@@ -401,7 +401,7 @@ row.names(met_matrix_grouped) <- row.names(met_matrix_grouped) %>%
   gsub("_MS","",.) 
 
 ### read in abbreviations for met variables 
-setwd("/Users/samsturiale/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Input Files")
+setwd("./Input Files")
 met_abbr <- read.csv(file="met_abbreviations.csv")
 length(met_abbr$fullname)
 met_abbr <- met_abbr %>%
@@ -437,7 +437,7 @@ heatmap_met_pairwisepadj <- pheatmap::pheatmap(met_matrix_grouped,
                                  border_color = "black")
 
 
-setwd("~/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Figures/Metabolomics")
+setwd("./Figures/Metabolomics")
 
 ggsave("heatmap_met_emmeans_pairwisepadj_straightlabels.png",plot=heatmap_met_pairwisepadj,dpi=600,units='in',
        width=9,height=10)
