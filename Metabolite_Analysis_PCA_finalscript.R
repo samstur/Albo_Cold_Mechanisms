@@ -44,7 +44,7 @@ library("stringr")
 library("devtools")
 library("patchwork")
 
-setwd("~/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Data Files for Submission")
+setwd("./Data Files for Submission")
 metdata <- read.csv(file="Metabolite_RawData.csv")
 metdata_parentalcageinfo <- read.csv(file="SampleInfo_Fall2024.csv")
 head(metdata)
@@ -79,7 +79,7 @@ colnames(metdata_met_centered_scaled) <- colnames(metdata_met_centered_scaled) %
   gsub("_MS","",.)
 
 ## read in abbreviations for met variables 
-setwd("/Users/samsturiale/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Input Files")
+setwd("./Input Files")
 met_abbr <- read.csv(file="met_abbreviations.csv")
 length(met_abbr$fullname)
 met_abbr <- met_abbr %>%
@@ -151,7 +151,7 @@ pc_data$Label <- metdata_scaled$Label
 View(pc_data)
 
 ##### run separate anova's on PC1 and PC2
-setwd("/Users/samsturiale/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Input Files")
+setwd("./Input Files")
 metdata_parentalcageinfo <- read.csv("SampleInfo_Fall2024.csv",header = T)
 metdata_parentalcageinfo <- metdata_parentalcageinfo[c(37:72),c(1,2)]
 pc_data <- merge(pc_data,metdata_parentalcageinfo,by="Label")
@@ -183,7 +183,7 @@ exp_letters1
 ##### look for correlation between PCs and cold shock tolerance 
 
 ## read in CS data 
-setwd("~/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Input Files")
+setwd("./Input Files")
 CS_data <- read.csv(file = "coldshocksurvival_scaledaverages.csv")
 
 CS_data$totaltreatment <- paste(CS_data$diapause_treat, CS_data$acc_treat)
@@ -415,7 +415,7 @@ met_pca_values <- guide_area() / PC1_plot / PC2_plot + plot_layout(guides = "col
 
 
 
-setwd("/Users/samsturiale/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Figures/Metabolomics/")
+setwd("./Figures/Metabolomics/")
 
 ggsave("met_pca_CSsurvival_plot.png",plot=met_pca_cssurv_plot,
        dpi=600,units='in',width=15,height=7)
