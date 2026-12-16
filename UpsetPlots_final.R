@@ -14,7 +14,6 @@ library("ComplexUpset")
 
 ## first read in files of the stats / log2FC of the pairwise comparisons generated from
 ## the clustering scripts of metabolite and lipid stuff. 
-setwd("~/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Output Files")
 met_contrasts <- read.csv(file = "met_pairwise_contrasts_stats.csv")
 head(met_contrasts)
 
@@ -172,11 +171,11 @@ View(subset(all_contrasts_down,all_contrasts_down$`D Cold - ND Cold`>0)) ## 13 m
 ## to calculate size of lipid part of bar: =(X*22.227)/30 where X is number of lipid responses
 
 ## save plots 
-png("~/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Figures/upset_plot_up.png",res=600,width=6,height=4.5,units='in')
+png("./Figures/upset_plot_up.png",res=600,width=6,height=4.5,units='in')
 upset_plot_up
 dev.off()
 
-png("~/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Figures/upset_plot_down.png",res=600,width=6,height=4.5,units='in')
+png("./Figures/upset_plot_down.png",res=600,width=6,height=4.5,units='in')
 upset_plot_down
 dev.off()
 
