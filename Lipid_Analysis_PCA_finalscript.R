@@ -23,7 +23,6 @@ library(rcompanion)
 
 
 ### read in lipid head group data 
-setwd("~/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Data Files for Submission")
 lipdata <- read.csv(file="PhospholipidClass_RawData.csv")
 
 ## rename factors 
