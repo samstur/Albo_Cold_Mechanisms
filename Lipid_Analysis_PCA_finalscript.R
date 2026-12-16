@@ -99,7 +99,7 @@ lip_pc_data$acc_treat <- as.factor(lipdata$acc_treat)
 lip_pc_data$Label <- lipdata$Label
 
 ## first add parental cage data 
-setwd("/Users/samsturiale/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Input Files")
+setwd("./Input Files")
 lipdata_parentalcageinfo <- read.csv("SampleInfo_Fall2024.csv",header = T)
 
 lipdata_parentalcageinfo <- lipdata_parentalcageinfo[c(1:36),c(1,2)]
@@ -131,7 +131,7 @@ exp_letters2 <- multcompLetters(PT2)
 exp_letters2
 
 ## save lipid head group pc data to csv
-setwd("~/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Output Files")
+setwd("./Output Files")
 write.csv(file = "lipid_headgroup_PCA_values.csv", lip_pc_data, row.names = F)
  
 
@@ -200,7 +200,7 @@ lip_PC2_plot
 
 ########################## now look at correlations with CS survival for each PC 
 ## read in CS data 
-setwd("~/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Input Files")
+setwd("./Input Files")
 CS_data <- read.csv(file = "coldshocksurvival_scaledaverages.csv")
 CS_data$totaltreatment <- paste(CS_data$diapause_treat, CS_data$acc_treat)
 CS_data <- CS_data %>%
@@ -373,7 +373,7 @@ lip_hg_loadings_PC2
 
 lip_pca_cssurv_plot <- lip_headgroup_pca  + (lip_PC1_plot / lip_PC2_plot) + (lip_PC1_minus9_CSsurvival_plot / lip_PC2_minus9_CSsurvival_plot) + lip_hg_loadings_PC1 + lip_hg_loadings_PC2 + plot_layout(widths = c(2, 1, 1, 0.5,0.5))
 
-setwd("/Users/samsturiale/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Figures/Lipidomics/")
+setwd("./Figures/Lipidomics/")
 
 ggsave("lip_hg_pca_CSsurvival_plot.png",plot=lip_pca_cssurv_plot,
        dpi=600,units='in',width=17.5,height=7)
@@ -383,7 +383,7 @@ ggsave("lip_hg_pca_CSsurvival_plot.png",plot=lip_pca_cssurv_plot,
 ################################################################################################
 # Now look at fatty acid data
 
-setwd("~/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Data Files for Submission")
+setwd("./Data Files for Submission")
 fa_data <- read.csv(file="FattyAcyls_molarprops_RawData.csv")
 head(fa_data)
 
@@ -462,7 +462,7 @@ fa_pc_data$acc_treat <- as.factor(fa_data$acc_treat)
 fa_pc_data$Label <- fa_data$Label
 
 ## first add parental cage data 
-setwd("/Users/samsturiale/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Input Files")
+setwd("./Input Files")
 lipdata_parentalcageinfo <- read.csv("SampleInfo_Fall2024.csv",header = T)
 View(lipdata_parentalcageinfo)
 lipdata_parentalcageinfo <- lipdata_parentalcageinfo[c(1:36),c(1,2)]
@@ -472,7 +472,7 @@ fa_pc_data$parental_cage_num <- as.character(fa_pc_data$parental_cage_num)
 fa_pc_data$totaltreatment <- paste(fa_pc_data$diapause_treat, fa_pc_data$acc_treat)
 
 ## save lipid head group pc data to csv
-setwd("~/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Output Files")
+setwd("./Output Files")
 write.csv(file = "lipid_fa_PCA_values.csv", fa_pc_data, row.names = F)
 
 
@@ -557,7 +557,7 @@ fa_PC2_plot
 
 ########################## now look at correlations with CS survival for each PC 
 ## read in CS data 
-setwd("~/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Input Files")
+setwd("./Input Files")
 CS_data <- read.csv(file = "coldshocksurvival_scaledaverages.csv")
 CS_data$totaltreatment <- paste(CS_data$diapause_treat, CS_data$acc_treat)
 CS_data <- CS_data %>%
@@ -722,7 +722,7 @@ fa_loadings_PC2_plot
 
 fa_pca_cssurv_plot <- lip_fa_pca  + (fa_PC1_plot / fa_PC2_plot) + (fa_PC1_minus9_CSsurvival_plot / fa_PC2_minus9_CSsurvival_plot) + fa_loadings_PC1_plot + fa_loadings_PC2_plot + plot_layout(widths = c(2, 1, 1, 0.5,0.5))
 
-setwd("/Users/samsturiale/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Figures/Lipidomics/")
+setwd("./Figures/Lipidomics/")
 
 ggsave("fa_pca_CSsurvival_plot.png",plot=fa_pca_cssurv_plot,
        dpi=600,units='in',width=17.5,height=7)
