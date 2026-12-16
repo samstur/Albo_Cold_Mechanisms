@@ -1,7 +1,6 @@
 
 
 ### open data file containing cold shock survival results
-setwd("~/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Data Files for Submission")
 data <- read.csv(file="coldshocksurvival_finaldata.csv",header=TRUE) 
 
 ### load the necessary packages, installing first if necessary
@@ -29,7 +28,7 @@ data$CS_treat<- factor(data$CS_treat, levels = c("Control", "-9°C for 20hrs","-
 #### get counts per group for sample size table
 table <- data %>% count(diapause_treat,acc_treat, CS_treat)
 colnames(table) <- c("Diapause Treatment", "Acclimation Treatment", "Cold Shock Treatment", "N")
-setwd("~/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Output Files")
+setwd("./Output Files")
 write.csv(table, file = "coldshock_samplesizes.csv", row.names=F)
 
 ### calculate average live hatch rates +/- 2 standard errors for each group (not yet scaled to control rates)
@@ -78,7 +77,7 @@ plot_CS_survival_control <- ggplot(data[data$CS_treat=="Control",],
   facet_grid(cols = vars(diapause_treat))
 plot_CS_survival_control
 
-setwd("/Users/samsturiale/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Figures/CS_survival/")
+setwd("./Figures/CS_survival/")
 ggsave("CS_survival_control.png",plot=plot_CS_survival_control,dpi=600,units='in',
        width=5,height=6)
 
@@ -125,7 +124,7 @@ data_minus9_minus11_averages_scaled <- data %>%
 View(data_minus9_minus11_averages_scaled)
 
 ### save this for use in the metabolomics and lipidomics scripts 
-setwd("~/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Input Files")
+setwd("./Input Files")
 write.csv(data_averages_scaled, file = "coldshocksurvival_scaledaverages.csv", row.names=F)
 
 
@@ -158,7 +157,7 @@ plot_CS_survival_scaled <- ggplot(data[data$CS_treat!="Control",],
 
 plot_CS_survival_scaled
 
-setwd("/Users/samsturiale/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Figures/CS_survival/")
+setwd("./Figures/CS_survival/")
 ggsave("CS_survival_scaled.png",plot=plot_CS_survival_scaled,dpi=600,units='in',
        width=5.5,height=7)
 
@@ -183,7 +182,7 @@ colnames(posthoc_minus9_df)[1] <- "contrast"
 posthoc_minus9_df <- posthoc_minus9_df %>%
   dplyr::select(contrast, estimate, SE, z.ratio, p.value)
 ## save stats for posthoc tests
-setwd("~/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Output Files")
+setwd("./Output Files")
 write.csv(posthoc_minus9_df, file = "CS_minus9_posthocstats.csv", row.names=F)
 
 
@@ -229,7 +228,7 @@ colnames(posthoc_minus11_df)[1] <- "contrast"
 posthoc_minus11_df <- posthoc_minus11_df %>%
   dplyr::select(contrast, estimate, SE, z.ratio, p.value)
 ## save stats for posthoc tests
-setwd("~/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Output Files")
+setwd("./Output Files")
 write.csv(posthoc_minus11_df, file = "CS_minus11_posthocstats.csv", row.names=F)
 
 
