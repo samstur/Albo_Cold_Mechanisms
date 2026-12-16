@@ -42,14 +42,13 @@ lipdata$totaltreatment_short <- as.factor(paste(substr(lipdata$totaltreatment,1,
                                                 word(lipdata$totaltreatment,2)))
 
 # add parental cage info
-setwd("/Users/samsturiale/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Input Files")
+setwd("./Input Files")
 lipdata_parentalcageinfo <- read.csv("SampleInfo_Fall2024.csv",header = T)
 lipdata_parentalcageinfo <- lipdata_parentalcageinfo[c(1:36),c(1,2)]
 lipdata <- merge(lipdata,lipdata_parentalcageinfo,by="Label")
 lipdata$parental_cage_num <- as.character(lipdata$parental_cage_num)
 
 ################### now read in fatty acid data and compute summary variables
-setwd("~/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Data Files for Submission")
 fa_data <- read.csv(file="FattyAcyls_molarprops_RawData.csv")
 head(fa_data)
 
@@ -172,7 +171,7 @@ lip_averages_ordered <- lip_averages_ordered[, c(4,6,5,1,3,2)]
 lip_averages_ordered <- lip_averages_ordered[c(1,2,3,4,5,7,8,9,10,11,6),] 
 
 ## save to csv
-setwd("~/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Output Files")
+setwd("./Output Files")
 write.csv(file = "lipid_headgroup_averages.csv", lip_averages_ordered , row.names = T, col.names = T)
 
 
@@ -363,7 +362,7 @@ results_padj_adj_final_lip <- rbind(results_padj_lip_adj,results_padj_wilcox_lip
 final_lip_data <- merge(results_log2fc_lip,results_padj_adj_final_lip,by="headgroup")
 
 ####. save for use in met log2FC plots script
-setwd("~/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Output Files")
+setwd("./Output Files")
 write.csv(file = "lip_headgroup_pairwise_contrasts_stats.csv", final_lip_data, row.names = F)
 
 ## now replace values with either 0 (for more than 0.05) or 1 (for less than 0.05)
@@ -467,7 +466,7 @@ heatmap_lip_pairwisepadj <- pheatmap(lip_matrix_grouped,
                                      gaps_col = 3,
                                      border_color = "black")
 
-setwd("~/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Figures/Lipidomics/")
+setwd("./Figures/Lipidomics/")
 
 ggsave("heatmap_lip_headgroup_emmeans_pairwisepadj_nosummaryv.png",plot=heatmap_lip_pairwisepadj,dpi=600,units='in',
        width=9,height=4)
@@ -577,7 +576,7 @@ View(fa_averages_ordered)
 fa_averages_ordered <- fa_averages_ordered[, c(4,6,5,1,3,2)] 
 
 ## save to csv
-setwd("~/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Output Files")
+setwd("./Output Files")
 write.csv(file = "lipid_fa_averages.csv", fa_averages_ordered , row.names = T, col.names = T)
 
 
@@ -762,7 +761,7 @@ results_padj_adj_final_fa <- rbind(results_padj_fa_adj,results_padj_wilcox_fa_ad
 final_fa_data <- merge(results_log2fc_fa,results_padj_adj_final_fa,by="Outcome")
 View(final_fa_data)
 ####. save for use in met log2FC plots script
-setwd("~/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Output Files")
+setwd("./Output Files")
 write.csv(file = "lip_fa_pairwise_contrasts_stats.csv", final_fa_data, row.names = F)
 
 
@@ -860,7 +859,7 @@ heatmap_fa_pairwisepadj <- pheatmap(fa_matrix_grouped,
                                      gaps_col = 3,
                                      border_color = "black")
 
-setwd("~/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Figures/Lipidomics/")
+setwd("./Figures/Lipidomics/")
 ggsave("heatmap_lip_fa_emmeans_pairwisepadj_nosummaryv.png",plot=heatmap_fa_pairwisepadj,dpi=600,units='in',
        width=9,height=9)
 
