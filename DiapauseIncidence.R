@@ -3,7 +3,6 @@
 ## cages versus by short-day (8hr:16hr light:dark) exposed parental cages.
 
 ### open data file containing diapause incidence results
-setwd("~/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Data Files for Submission")
 data <- read.csv(file="DiapauseIncidenceCheck_finaldata.csv",header=TRUE) 
 head(data)
 
