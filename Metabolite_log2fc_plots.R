@@ -21,7 +21,7 @@ library(marginaleffects)
 library("stringr")
 
 ### read in pairwise stats from metabolite_clustering script
-setwd("~/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Output Files")
+setwd("./Output Files")
 met_contrasts <- read.csv(file = "met_pairwise_contrasts_stats.csv")
 
 ## remove _MS from metabolite names 
@@ -29,7 +29,7 @@ met_contrasts$metabolite <- met_contrasts$metabolite %>%
   gsub("_MS","",.)
 
 ## add in abbreviated met names 
-setwd("/Users/samsturiale/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Input Files")
+setwd("./Input Files")
 met_abbr <- read.csv(file="met_abbreviations.csv")
 length(met_abbr$fullname)
 met_abbr <- met_abbr %>%
@@ -252,11 +252,10 @@ lp_contrasts
 lp_contrasts_acc <- lp_Ncold_Nwarm + lp_Dcold_Dwarm + plot_layout(guides = "collect")
 lp_contrasts_diap <- lp_Dbefore_Nbefore + lp_Dwarm_Nwarm + lp_Dcold_Ncold
 
-setwd("~/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Figures/Metabolomics")
+setwd("./Figures/Metabolomics")
 ggsave("lp_contrasts.png",plot=lp_contrasts,
        dpi=600,units='in',width=11,height=11)
 
-setwd("~/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Figures/Metabolomics")
 ggsave("lp_contrasts_acc.png",plot=lp_contrasts_acc,
        dpi=600,units='in',width=8,height=6)
 ggsave("lp_contrasts_diap.png",plot=lp_contrasts_diap,
