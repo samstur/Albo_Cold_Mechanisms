@@ -218,7 +218,7 @@ lipid_summary_plot
 lipid_summary_plot_order2 <- guide_area() / (PEPC_plot + av_length_plot) / (av_unsat_plot + prop_polyunsat_plot) + plot_layout(heights = c(0.2,1,1)) + plot_layout(guides = "collect")
 lipid_summary_plot_order2
 
-setwd("/Users/samsturiale/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Figures/Lipidomics/")
+setwd("./Figures/Lipidomics/")
 
 ggsave("lipid_summary_plot_order2.png",plot=lipid_summary_plot_order2,
        dpi=600,units='in',width=7,height=7)
@@ -229,7 +229,7 @@ ggsave("lipid_summary_plot_order2.png",plot=lipid_summary_plot_order2,
 
 # add info on parental cage to both datasets 
 ## first add parental cage data 
-setwd("/Users/samsturiale/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Input Files")
+setwd("./Input Files")
 lipdata_parentalcageinfo <- read.csv("SampleInfo_Fall2024.csv",header = T)
 lipdata_parentalcageinfo <- lipdata_parentalcageinfo[c(1:36),c(1,2)]
 lipdata <- merge(lipdata,lipdata_parentalcageinfo,by="Label")
@@ -342,5 +342,5 @@ finaltable <- merge(finaltable,results_avlength, by = c("group1","group2"))
 finaltable$contrast <- paste(finaltable$group1, finaltable$group2, sep = " - ")
 finaltable <- finaltable %>% dplyr::select(contrast, p.value_PEPC, p.value_avunsat, p.value_proppufa, p.value_avlength)
 
-setwd("~/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Output Files")
+setwd("./Output Files")
 write.csv(finaltable, file = "Lipid_SummaryVariable_posthoctests.csv", row.names = F)
