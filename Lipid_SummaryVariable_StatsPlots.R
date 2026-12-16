@@ -14,7 +14,6 @@ library(broom)
 
 ## read in both original datasets
 ### read in lipid head group data 
-setwd("~/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Data Files for Submission")
 lipdata <- read.csv(file="PhospholipidClass_RawData.csv")
 
 ## rename factors 
@@ -31,7 +30,6 @@ lipdata$PEPCratio <- lipdata$PE/lipdata$PC
 
 
 ################### now read in fatty acyl data and compute summary variables
-setwd("~/Documents/Georgetown/Armbruster Lab/Cold Tolerance/Data Files for Submission")
 fa_data <- read.csv(file="FattyAcyls_molarprops_RawData.csv")
 
 ## rename factors 
